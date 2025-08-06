@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delhi High Court Case Lookup</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <h2>Search Delhi High Court Case</h2>
+
+    <form method="POST">
+        <label>Case Type:</label>
+        <input name="case_type" required><br>
+
+        <label>Case Number:</label>
+        <input name="case_number" required><br>
+
+        <label>Filing Year:</label>
+        <input name="filing_year" required><br>
+
+        <button type="submit">Fetch</button>
+    </form>
+
+    {% if error %}
+        <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+    {% if case_data %}
+        <h3>Case Details</h3>
+        <ul>
+            <li>Parties: {{ case_data.parties }}</li>
+            <li>Filing Date: {{ case_data.filing_date }}</li>
+            <li>Next Hearing Date: {{ case_data.next_hearing }}</li>
+            
+            {% if case_data.pdf_link %}
+                <li>
+                    <a href="{{ case_data.pdf_link }}" target="_blank" download>
+                        Download Latest Order (PDF)
+                    </a>
+                </li>
+            {% else %}
+                <li>No recent order/judgment PDF found.</li>
+            {% endif %}
+        </ul>
+    {% endif %}
+</body>
+</html>
